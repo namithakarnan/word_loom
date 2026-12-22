@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'theme/app_theme.dart';
+import 'main_navigation_screen.dart';
 
 class WordLoomApp extends StatelessWidget {
   const WordLoomApp({super.key});
@@ -11,18 +12,7 @@ class WordLoomApp extends StatelessWidget {
       title: 'WordLoom',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const Scaffold(
-        body: Center(
-          child: Text(
-            'WordLoom',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.primary,
-            ),
-          ),
-        ),
-      ),
+      home: const MainNavigationScreen(),
     );
   }
 }
