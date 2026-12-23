@@ -2,16 +2,43 @@ import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 class AppDatabase {
-  AppDatabase._();
+  AppDatabase._() : _testDatabase = null;
 
   static final AppDatabase instance = AppDatabase._();
+
+  AppDatabase.forTesting(Database testDatabase) : _testDatabase = testDatabase;
+
+  final Database? _testDatabase;
 
   static const String _databaseName = 'wordloom.db';
   static const int _databaseVersion = 1;
 
   Database? _database;
 
+  // Future<Database> get database async {
+  //   if (_database != null) return _database!;
+
+  //   final dbPath = await getDatabasesPath();
+  //   final path = p.join(dbPath, _databaseName);
+
+  //   _database = await openDatabase(
+  //     path,
+  //     version: _databaseVersion,
+  //     onConfigure: (db) async {
+  //       await db.execute('PRAGMA foreign_keys = ON');
+  //     },
+  //     onCreate: _onCreate,
+  //     onUpgrade: _onUpgrade,
+  //   );
+
+  //   return _database!;
+  // }
+
   Future<Database> get database async {
+    if (_testDatabase != null) {
+      return _testDatabase;
+    }
+
     if (_database != null) return _database!;
 
     final dbPath = await getDatabasesPath();
@@ -126,7 +153,15 @@ class AppDatabase {
     // }
   }
 
+  // Future<void> close() async {
+  //   await _database?.close();
+  //   _database = null;
+  // }
   Future<void> close() async {
+    if (_testDatabase != null) {
+      return;
+    }
+
     await _database?.close();
     _database = null;
   }

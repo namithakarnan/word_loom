@@ -17,9 +17,10 @@ class HomeStats {
   });
 
   double get dailyGoalProgress {
-    if (wordsDueToday == 0) return 1.0;
-
-    return (wordsReviewedToday / wordsDueToday).clamp(0.0, 1.0);
+    return calculateDailyGoalProgress(
+      wordsDueToday: wordsDueToday,
+      wordsReviewedToday: wordsReviewedToday,
+    );
   }
 }
 
@@ -143,4 +144,15 @@ class HomeStatsRepository {
 
     return '$year-$month-$day';
   }
+}
+
+double calculateDailyGoalProgress({
+  required int wordsDueToday,
+  required int wordsReviewedToday,
+}) {
+  if (wordsDueToday <= 0) {
+    return 1.0;
+  }
+
+  return (wordsReviewedToday / wordsDueToday).clamp(0.0, 1.0).toDouble();
 }
