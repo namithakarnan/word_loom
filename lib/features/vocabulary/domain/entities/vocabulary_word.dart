@@ -33,4 +33,25 @@ class VocabularyWord {
   static String normalizeWord(String word) {
     return word.trim().toLowerCase();
   }
+
+  factory VocabularyWord.fromMap(Map<String, dynamic> map) {
+    return VocabularyWord(
+      id: map['id'] as int?,
+      word: map['word'] as String,
+      normalizedWord: map['normalized_word'] as String,
+      meaning: map['meaning'] as String,
+      example: map['example'] as String,
+      dateAdded: DateTime.fromMillisecondsSinceEpoch(map['date_added'] as int),
+      nextReviewAt: map['next_review_at'] == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(map['next_review_at'] as int),
+      intervalStage: map['interval_stage'] as int? ?? 0,
+      mastered: (map['mastered'] as int? ?? 0) == 1,
+      lastReviewedAt: map['last_reviewed_at'] == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(map['last_reviewed_at'] as int),
+      createdAt: DateTime.fromMillisecondsSinceEpoch(map['created_at'] as int),
+      updatedAt: DateTime.fromMillisecondsSinceEpoch(map['updated_at'] as int),
+    );
+  }
 }

@@ -5,5 +5,17 @@ abstract class RevisionRepository {
   Future<List<VocabularyWord>> getDueWords();
 
   /// Records a review and updates the word's schedule.
-  Future<void> recordReview({required int wordId, required bool remembered});
+  // Future<void> recordReview({required int wordId, required bool remembered});
+
+  Future<void> markRemembered(VocabularyWord word);
+
+  Future<void> markForgotten(VocabularyWord word);
 }
+
+// abstract class RevisionRepository {
+//   Future<List<RevisionWord>> getDueWords();
+
+//   Future<void> markRemembered(RevisionWord word);
+
+//   Future<void> markForgotten(RevisionWord word);
+// }

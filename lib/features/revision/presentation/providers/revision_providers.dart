@@ -7,7 +7,7 @@ import '../../domain/repositories/revision_repository.dart';
 import '../../domain/usecases/record_revision.dart';
 
 final revisionRepositoryProvider = Provider<RevisionRepository>((ref) {
-  return RevisionRepositoryImpl(appDatabase: AppDatabase.instance);
+  return RevisionRepositoryImpl(AppDatabase.instance);
 });
 
 final recordRevisionProvider = Provider<RecordRevision>((ref) {

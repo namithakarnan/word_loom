@@ -1,11 +1,16 @@
 import '../repositories/revision_repository.dart';
+import '../../../vocabulary/domain/entities/vocabulary_word.dart';
 
 class RecordRevision {
-  final RevisionRepository repository;
+  const RecordRevision(this._repository);
 
-  RecordRevision(this.repository);
+  final RevisionRepository _repository;
 
-  Future<void> call({required int wordId, required bool remembered}) {
-    return repository.recordReview(wordId: wordId, remembered: remembered);
+  Future<void> markRemembered(VocabularyWord word) {
+    return _repository.markRemembered(word);
+  }
+
+  Future<void> markForgotten(VocabularyWord word) {
+    return _repository.markForgotten(word);
   }
 }
