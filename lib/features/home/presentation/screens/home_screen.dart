@@ -20,13 +20,13 @@ class HomeScreen extends ConsumerWidget {
           'WordLoom',
           style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Refresh',
-            onPressed: () => ref.invalidate(homeStatsProvider),
-            icon: const Icon(Icons.refresh),
-          ),
-        ],
+        // actions: [
+        //   IconButton(
+        //     tooltip: 'Refresh',
+        //     onPressed: () => ref.invalidate(homeStatsProvider),
+        //     icon: const Icon(Icons.refresh),
+        //   ),
+        // ],
       ),
       body: SafeArea(
         child: statsAsync.when(

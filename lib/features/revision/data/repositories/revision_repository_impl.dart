@@ -117,6 +117,7 @@
 
 import 'package:sqflite/sqflite.dart';
 import 'package:word_loom/core/datatbase/app_database.dart';
+import 'package:word_loom/features/revision/domain/entities/revision_stats.dart';
 
 import '../../../vocabulary/domain/entities/vocabulary_word.dart';
 import '../../domain/repositories/revision_repository.dart';
@@ -234,5 +235,44 @@ class RevisionRepositoryImpl implements RevisionRepository {
         'interval_after_days': 1,
       });
     });
+  }
+
+  @override
+  Future<RevisionStats> getTodayStats() async {
+    final db = await _appDatabase.database;
+
+    final now = DateTime.now();
+    final startOfDay = DateTime(
+      now.year,
+      now.month,
+      now.day,
+    ).millisecondsSinceEpoch;
+
+    final startOfTomorrow = DateTime(
+      now.year,
+      now.month,
+      now.day + 1,
+    ).millisecondsSinceEpoch;
+
+    final result = await db.rawQuery(
+      '''
+    SELECT
+      SUM(CASE WHEN outcome = 'remembered' THEN 1 ELSE 0 END)
+        AS remembered,
+      SUM(CASE WHEN outcome IN ('forgot', 'forgotten')
+        THEN 1 ELSE 0 END) AS forgotten
+    FROM revision_history
+    WHERE reviewed_at >= ?
+      AND reviewed_at < ?
+    ''',
+      [startOfDay, startOfTomorrow],
+    );
+
+    final row = result.first;
+
+    return RevisionStats(
+      remembered: (row['remembered'] as int?) ?? 0,
+      forgotten: (row['forgotten'] as int?) ?? 0,
+    );
   }
 }

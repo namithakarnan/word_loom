@@ -4,7 +4,7 @@ import 'package:word_loom/core/notifications/notification_service.dart';
 
 import '../../../../app/theme/app_theme.dart';
 import '../../data/settings_repository.dart';
-import '../settings_providers.dart';
+import '../providers/settings_providers.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -94,7 +94,7 @@ class _SettingsContentState extends ConsumerState<_SettingsContent> {
 
       await notificationService.syncSettings(updatedSettings);
 
-      ref.invalidate(reminderSettingsProvider);
+      // ref.invalidate(reminderSettingsProvider);
 
       if (!mounted) return;
 

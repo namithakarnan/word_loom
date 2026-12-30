@@ -540,6 +540,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:word_loom/features/revision/domain/entities/revision_stats.dart';
 import 'package:word_loom/features/revision/presentation/providers/revision_providers.dart';
 
 import '../../../vocabulary/domain/entities/vocabulary_word.dart';
@@ -589,6 +590,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
       });
 
       ref.invalidate(dueWordsProvider);
+      // ref.invalidate(todayRevisionStatsProvider);
     } catch (error) {
       if (!mounted) return;
 
@@ -605,6 +607,7 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
   @override
   Widget build(BuildContext context) {
     final dueWords = ref.watch(dueWordsProvider);
+    final statsAsync = ref.watch(todayRevisionStatsProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text('Revision'), centerTitle: false),
@@ -629,20 +632,25 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
               return _buildCompletedState();
             }
 
-            return _buildRevisionContent(words.first, words.length);
+            return _buildRevisionContent(words.first, words.length, statsAsync);
           },
         ),
       ),
     );
   }
 
-  Widget _buildRevisionContent(VocabularyWord word, int remaining) {
+  Widget _buildRevisionContent(
+    VocabularyWord word,
+    int remaining,
+    AsyncValue<RevisionStats> statsAsync,
+  ) {
     final totalReviewed = _remembered + _forgotten;
 
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
-        _buildProgressCard(remaining),
+        // _buildProgressCard(remaining),
+        buildPersistentStats(statsAsync, remaining),
         const SizedBox(height: 28),
 
         Text(
@@ -770,22 +778,58 @@ class _RevisionScreenState extends ConsumerState<RevisionScreen> {
     );
   }
 
-  Widget _buildProgressCard(int remaining) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Expanded(
-              child: _buildStat('Remembered', _remembered, Colors.green),
-            ),
-            Expanded(child: _buildStat('Forgotten', _forgotten, Colors.red)),
-            Expanded(child: _buildStat('Remaining', remaining, Colors.blue)),
-          ],
+  Widget buildPersistentStats(
+    AsyncValue<RevisionStats> statsAsync,
+    int remaining,
+  ) {
+    return statsAsync.when(
+      loading: () => const Card(
+        child: Padding(
+          padding: EdgeInsets.all(20),
+          child: Center(child: CircularProgressIndicator()),
+        ),
+      ),
+      error: (error, stackTrace) => const Card(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Text("Couldn't load today's statistics."),
+        ),
+      ),
+      data: (stats) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Expanded(
+                child: _buildStat('Remembered', stats.remembered, Colors.green),
+              ),
+              Expanded(
+                child: _buildStat('Forgotten', stats.forgotten, Colors.red),
+              ),
+              Expanded(child: _buildStat('Remaining', remaining, Colors.blue)),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  // Widget _buildProgressCard(int remaining) {
+  //   return Card(
+  //     child: Padding(
+  //       padding: const EdgeInsets.all(16),
+  //       child: Row(
+  //         children: [
+  //           Expanded(
+  //             child: _buildStat('Remembered', _remembered, Colors.green),
+  //           ),
+  //           Expanded(child: _buildStat('Forgotten', _forgotten, Colors.red)),
+  //           Expanded(child: _buildStat('Remaining', remaining, Colors.blue)),
+  //         ],
+  //       ),
+  //     ),
+  //   );
+  // }
 
   Widget _buildStat(String label, int value, Color color) {
     return Column(

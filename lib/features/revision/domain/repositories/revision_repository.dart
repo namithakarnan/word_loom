@@ -1,3 +1,5 @@
+import 'package:word_loom/features/revision/domain/entities/revision_stats.dart';
+
 import '../../../vocabulary/domain/entities/vocabulary_word.dart';
 
 abstract class RevisionRepository {
@@ -10,6 +12,7 @@ abstract class RevisionRepository {
   Future<void> markRemembered(VocabularyWord word);
 
   Future<void> markForgotten(VocabularyWord word);
+  Future<RevisionStats> getTodayStats();
 }
 
 // abstract class RevisionRepository {
